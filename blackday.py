@@ -37,7 +37,7 @@ def send_message_with_rotation(user_input):
     except Exception as e:
         if "429" in str(e):
             current_idx = (current_idx + 1) % len(keys)
-            chat = clients[current_idx].chats.create(model="gemini-2.0-flash")
+            chat = clients[current_idx].chats.create(model="gemini-2.5-flash-lite")
             return chat.send_message(user_input)
         raise e
 
